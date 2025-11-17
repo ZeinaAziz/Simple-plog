@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Resources\V1\Auth;
+
+use Illuminate\Http\Request;
+use App\Http\Resources\Issue\IssueResource;
+use App\Http\Resources\Comment\CommentResource;
+use App\Http\Resources\Project\ProjectResource;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class UserResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'              => $this->id,
+            'name'            => $this->name,
+            'email'           => $this->email,
+            'created_at'      => $this->created_at->toIso8601String(),
+        ];
+    }
+}
