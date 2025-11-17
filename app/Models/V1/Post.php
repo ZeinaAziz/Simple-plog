@@ -34,4 +34,20 @@ class Post extends Model
     {
         return $this->belongsTo(User::class, 'author_id');
     }
+
+     protected static function booted()
+    {
+        static::deleting(function ($post) {
+            if ($post->isForceDeleting()) {
+                $post->comments()->forceDelete();
+            } else {
+                $post->comments()->delete();
+            }
+        });
+
+
+        static::restoring(function ($post) {
+            $post->comments()->restore();
+        });
+    }
 }
